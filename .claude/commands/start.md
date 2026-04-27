@@ -38,34 +38,40 @@ allowed-tools: Bash, Read, Write
 새 에이전트가 일할 "사무실"을 표준 구조로 세팅합니다.
 총 6단계, 약 10초 안에 끝나요.
 
-[왜 필요한가요?]
+[중요 — 실습 폴더에서 작업합니다] ⭐
+이 리포에는 이미 워크스페이스 결과물이 다 들어있어요(CLAUDE.md, 폴더 5개 등).
+그래서 같은 위치에 또 만들면 충돌나기 때문에, **하위에 실습 전용 폴더를 만들고
+그 안에서만 모든 작업을 진행**합니다. (기본 폴더명: practice/)
+
+  왜 이렇게 하나요?
+   ✓ 리포 본체(.claude, README, CLAUDE.md)와 분리 — 에이전트 정의 안전
+   ✓ 처음부터 빈 상태에서 시작 → /start의 모든 단계가 실제로 동작
+   ✓ 같은 리포에서 여러 번 실습 가능 (practice-2/, practice-3/ ...)
+   ✓ 실습 끝나면 폴더 하나만 지우면 깔끔히 정리
+
+[왜 워크스페이스 세팅이 필요한가요?]
 에이전트는 매번 새로 일을 시작합니다. 사무실(폴더 구조)과
 업무 매뉴얼(CLAUDE.md)이 없으면 매번 다른 방식으로 일해요.
 한 번 세팅해두면 모든 결과물이 같은 위치·같은 규칙으로 정리됩니다.
 
 [단계별 진행 순서]
-  Step 1/6  ▶ (지금) 시작 안내 — 무엇을 만들지 미리 보여드립니다
-  Step 2/6  □  폴더 5개 생성 (input·output·template·config·skills)
-  Step 3/6  □  CLAUDE.md 작성 — 에이전트 업무 매뉴얼
-  Step 4/6  □  .gitignore 작성 — 비밀 파일 차단 목록
-  Step 5/6  □  .env.example 작성 — API 키 양식
-  Step 6/6  □  settings.json 작성 + 최종 결과 보고
+  Step 1/6  ▶ (지금) 시작 안내 + 실습 폴더 정책 설명
+  Step 2/6  □  실습 폴더 생성 + 그 안에 사무실 폴더 5개
+  Step 3/6  □  실습폴더/CLAUDE.md — 에이전트 업무 매뉴얼 (⭐ 질문)
+  Step 4/6  □  실습폴더/.gitignore — 비밀 파일 차단 목록
+  Step 5/6  □  실습폴더/.env.example — API 키 양식
+  Step 6/6  □  실습폴더/settings.json + 결과 보고 + 정리 안내
 
-[생성될 결과물 — 총 9개 항목]
-  📁 폴더 5개   (Step 2에서 생성·자세한 설명 그때)
-  📄 파일 4개
-     • CLAUDE.md      — 에이전트 업무 매뉴얼 (Step 3, ⭐ 질문 답변 받음)
-     • .gitignore     — 비밀 파일 차단 (Step 4)
-     • .env.example   — API 키 양식 (Step 5)
-     • settings.json  — MCP 서버 등록부 (Step 6)
+[생성될 결과물 — 실습 폴더 안에 총 9개]
+  📁 폴더 5개   (input·output·template·config·skills)
+  📄 파일 4개   (CLAUDE.md, .gitignore, .env.example, settings.json)
 
 ※ 각 폴더·파일이 무엇이고 왜 필요한지는 해당 단계에서 자세히 설명드릴게요.
-   지금은 "9개 항목을 만들 거구나" 정도만 기억해 주세요.
 
 [안전 장치]
-  ✓ 이미 있는 파일은 덮어쓰지 않아요 (안내만 하고 건너뜀)
+  ✓ 리포 루트의 기존 파일은 절대 건드리지 않아요
+  ✓ practice/ 가 이미 있으면 practice-2/, practice-3/ 으로 자동 증가
   ✓ 단계마다 무엇이 만들어졌는지 바로 보고드려요
-  ✓ 중간에 문제가 생기면 그 단계에서 멈추고 알려드려요
 
 준비됐으면 다음 단계(Step 2)로 바로 넘어갈게요.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -73,33 +79,62 @@ allowed-tools: Bash, Read, Write
 
 이 안내 메시지를 출력한 직후 — **별도 확인 없이** 바로 Step 2로 진행합니다.
 
-### 2️⃣ Step 2. 폴더 5개 생성
+### 2️⃣ Step 2. 실습 폴더 생성 + 그 안에 사무실 폴더 5개
 
-먼저 안내:
+이번 단계는 두 가지를 합니다:
+1. **실습 전용 상위 폴더**(`practice/`)를 만들고
+2. 그 **안에** input/output/template/config/skills 5개 방을 만듭니다.
+
+#### 2-1. 안내 출력
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-[Step 2/6] 사무실 5개 방 만들기
+[Step 2/6] 실습 폴더 생성 + 사무실 5개 방 만들기
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-  📥 input/    — 원본 자료 보관 (서류 보관함, 읽기 전용)
-  📤 output/   — 결과물 저장 (작업 완료함)
-  📋 template/ — 표준 양식 (양식 캐비닛)
-  ⚙️  config/   — 환경 설정 (설정 패널)
-  📚 skills/   — 업무 지침서 (직원 교육 자료)
+먼저 실습 전용 상위 폴더를 만들어요. (기본 이름: practice/)
+그다음 그 안에 사무실 5개 방을 배치합니다.
+
+만들어질 구조:
+  practice/                ← 이번 실습의 루트 (모든 결과물이 이 안에 들어감)
+   ├── 📥 input/          — 원본 자료 보관 (읽기 전용)
+   ├── 📤 output/         — 결과물 저장
+   ├── 📋 template/       — 표준 양식
+   ├── ⚙️  config/         — 환경 설정
+   └── 📚 skills/         — 업무 지침서
+
+이미 practice/ 가 있으면 practice-2/, practice-3/ 식으로 자동으로 비켜갈게요.
 ```
 
-그다음 Bash로 실행:
+#### 2-2. 실습 폴더 이름 결정 (Bash로 자동 처리)
+
 ```bash
-mkdir -p input output template config skills
+# practice/ 가 비어있으면 그대로 사용, 아니면 practice-2/ practice-3/ ... 탐색
+PRACTICE_DIR="practice"
+if [ -d "$PRACTICE_DIR" ]; then
+  i=2
+  while [ -d "practice-$i" ]; do i=$((i+1)); done
+  PRACTICE_DIR="practice-$i"
+fi
+echo "실습 폴더: $PRACTICE_DIR"
 ```
 
-각 폴더에 `.gitkeep` 파일을 만들어 빈 폴더가 git에 포함되도록 합니다:
+결정된 이름을 사용자에게 보여주기:
+```
+✓ 이번 실습 폴더 이름: {PRACTICE_DIR}/
+```
+
+#### 2-3. 폴더 생성 + .gitkeep
+
 ```bash
-touch input/.gitkeep output/.gitkeep template/.gitkeep config/.gitkeep skills/.gitkeep
+mkdir -p "$PRACTICE_DIR"/{input,output,template,config,skills}
+touch "$PRACTICE_DIR"/{input,output,template,config,skills}/.gitkeep
 ```
 
-완료 후 한 줄 출력: `✓ 폴더 5개 + .gitkeep 생성 완료`
+완료 후 한 줄 출력: `✓ {PRACTICE_DIR}/ 안에 폴더 5개 + .gitkeep 생성 완료`
+
+> 💡 이후 모든 단계는 `{PRACTICE_DIR}/` 하위에서만 작업합니다.
+> 변수 `$PRACTICE_DIR` 값을 **반드시 기억**해 두세요(예: `practice` 또는 `practice-2`).
 
 ### 3️⃣ Step 3. CLAUDE.md 생성 (⭐ 인터랙티브 — 사용자에게 질문 후 작성)
 
@@ -183,6 +218,8 @@ Write로 파일을 만들기 직전, 어떤 내용이 들어갈지 요약해서 
 
 #### 3-4. Write로 CLAUDE.md 생성
 
+**경로: `{PRACTICE_DIR}/CLAUDE.md`** (실습 폴더 안에 생성)
+
 다음 골격에 사용자 답변을 채워 작성:
 
 ```markdown
@@ -225,11 +262,8 @@ Write로 파일을 만들기 직전, 어떤 내용이 들어갈지 요약해서 
 #### 3-5. 완료 보고
 
 ```
-✓ CLAUDE.md 생성 완료 — "{프로젝트 이름}" 매뉴얼이 만들어졌어요.
+✓ {PRACTICE_DIR}/CLAUDE.md 생성 완료 — "{프로젝트 이름}" 매뉴얼이 만들어졌어요.
 ```
-
-> ⚠️ 이미 CLAUDE.md가 존재하면 질문하지 않고 건너뜁니다 (`⚠️ CLAUDE.md 이미 존재 — 건너뜀`).
-> 다시 작성하려면 기존 파일을 먼저 삭제하거나 백업해야 합니다.
 
 ### 4️⃣ Step 4. .gitignore 생성
 
@@ -249,7 +283,7 @@ Write로 파일을 만들기 직전, 어떤 내용이 들어갈지 요약해서 
   🖥️  .DS_Store  — macOS 시스템 파일
 ```
 
-그다음 Write로 `.gitignore` 작성:
+그다음 Write로 **`{PRACTICE_DIR}/.gitignore`** 작성 (실습 폴더 안):
 
 ```gitignore
 # 환경 변수 (API 키 등 민감 정보)
@@ -283,7 +317,7 @@ Thumbs.db
 *.swp
 ```
 
-완료 후 한 줄 출력: `✓ .gitignore 생성 완료`
+완료 후 한 줄 출력: `✓ {PRACTICE_DIR}/.gitignore 생성 완료`
 
 ### 5️⃣ Step 5. .env.example 생성
 
@@ -306,7 +340,7 @@ Thumbs.db
 ⚠️ .env 파일은 .gitignore에 등록되어 있어 외부 유출이 방지됩니다.
 ```
 
-그다음 Write로 `.env.example` 작성:
+그다음 Write로 **`{PRACTICE_DIR}/.env.example`** 작성 (실습 폴더 안):
 
 ```bash
 # 외부 서비스 출입카드(API 키) 양식
@@ -326,7 +360,7 @@ FIGMA_TOKEN=figd_여기에_토큰을_붙여넣으세요
 NOTION_TOKEN=ntn_여기에_토큰을_붙여넣으세요
 ```
 
-완료 후 한 줄 출력: `✓ .env.example 생성 완료`
+완료 후 한 줄 출력: `✓ {PRACTICE_DIR}/.env.example 생성 완료`
 
 ### 6️⃣ Step 6. settings.json 생성 + 결과 보고
 
@@ -341,7 +375,7 @@ MCP 서버를 등록하는 파일입니다. 지금은 빈 골격으로 시작하
 파트 4부터 각 에이전트를 만들 때 하나씩 채워 넣을 거예요.
 ```
 
-그다음 Write로 `settings.json` 작성:
+그다음 Write로 **`{PRACTICE_DIR}/settings.json`** 작성 (실습 폴더 안):
 
 ```json
 {
@@ -356,28 +390,40 @@ MCP 서버를 등록하는 파일입니다. 지금은 빈 골격으로 시작하
 ✅ 워크스페이스 세팅 완료 — 약 10초 소요
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+실습 폴더: {PRACTICE_DIR}/
+
 📁 생성된 폴더 (5개)
+   {PRACTICE_DIR}/
    ├── input/        — 원본 자료 보관 (읽기 전용)
    ├── output/       — 작업 결과물 저장
    ├── template/     — 표준 양식
    ├── config/       — 환경 설정
    └── skills/       — 업무 지침서
 
-📄 생성된 파일 (4개)
-   ├── CLAUDE.md      — 에이전트 업무 매뉴얼
+📄 생성된 파일 (4개) — 모두 {PRACTICE_DIR}/ 안에
+   ├── CLAUDE.md      — "{프로젝트 이름}" 맞춤 매뉴얼 ✨
    ├── .gitignore     — 비밀 파일 차단 목록
    ├── .env.example   — API 키 양식
    └── settings.json  — MCP 서버 등록부
 
-▶ 다음 단계
-   1. .env.example을 복사해서 .env 파일을 만드세요:
-      cp .env.example .env
-   2. .env 파일에 실제 ANTHROPIC_API_KEY를 채우세요.
-   3. CLAUDE.md를 열어 프로젝트에 맞게 다듬으세요.
+▶ 다음 단계 (실습 진행)
+   1. cd {PRACTICE_DIR}
+   2. cp .env.example .env  → ANTHROPIC_API_KEY 채우기
+   3. input/ 폴더에 자료를 넣고 실제 작업 시작
+
+▶ 실습 종료 후 정리 (선택)
+   이 실습을 끝내고 결과물을 깔끔히 지우려면 아래 명령어로 폴더째 삭제하세요:
+       rm -rf {PRACTICE_DIR}
+   (리포 본체의 CLAUDE.md·.claude·README는 그대로 보존됩니다.)
+
+   ⚠️ 같은 리포에서 다른 실습을 또 하고 싶으면 그냥 /start를 다시 누르세요
+      → 자동으로 practice-2/, practice-3/ 식으로 새 폴더가 만들어져요.
 
 손으로 했으면 30분 걸릴 일을 슬래시 커맨드 하나로 끝냈어요.
 이게 에이전트와 일하는 방식이에요.
 ```
+
+> 💡 정리(cleanup)는 학생이 직접 실행하도록 안내만 합니다. 에이전트가 자동으로 `rm -rf`를 실행하지 않아요(데이터 손실 방지).
 
 ---
 

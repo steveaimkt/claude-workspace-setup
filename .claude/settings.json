@@ -4,7 +4,9 @@
       "Skill(start)",
       "Skill(start:*)",
       "Bash(git config *)",
-      "Bash(git branch *)"
+      "Bash(git branch *)",
+      "Bash(git remote *)",
+      "Bash(git push *)"
     ]
   }
 }
