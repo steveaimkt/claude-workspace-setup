@@ -1,0 +1,29 @@
+# 환경 변수 (API 키 등 민감 정보)
+.env
+.env.local
+.env.*.local
+
+# 데이터 파일 (고객 정보·매출 등)
+*.csv
+*.xlsx
+*.xls
+
+# 비밀 폴더
+secret/
+credentials/
+
+# 의존성·캐시
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 시스템 파일
+.DS_Store
+Thumbs.db
+
+# IDE 설정
+.vscode/
+.idea/
+*.swp
